@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hard JavaScript & Python Final Exam – TOFAS | Eng. Ahmed Shawky</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --card: #1a2235;
+    --border: #3b2010;
+    --accent: #ff7700;
+    --accent2: #cc5500;
+    --gold: #f0b429;
+    --green: #10d97a;
+    --red: #ff4d6d;
+    --text: #e8f0fe;
+    --muted: #a08070;
+    --radius: 14px;
+    --font-main: 'Cairo', sans-serif;
+    --font-code: 'Fira Code', monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ====== HEADER ====== */
+  .site-header {
+    width: 100%;
+    background: var(--surface);
+    border-bottom: 2px solid var(--border);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 24px;
+  }
+  .logo-img {
+    height: 54px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 12px rgba(255,119,0,0.5);
+    flex-shrink: 0;
+    background: #fff;
+    padding: 3px;
+  }
+  .header-text h1 {
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1.2;
+    text-shadow: 0 0 20px rgba(255,119,0,0.5);
+  }
+  .header-text p {
+    font-size: 0.82rem;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* ====== HERO BANNER ====== */
+  .hero-banner-wrap {
+    width: 100%;
+    line-height: 0;
+  }
+  .hero-banner-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+    opacity: 0.93;
+  }
+
+  /* ====== MAIN CONTAINER ====== */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+  }
+
+  /* ====== STUDENT INFO FORM ====== */
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 28px;
+  }
+  .info-card h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .info-card h2::before {
+    content: '';
+    display: inline-block;
+    width: 4px; height: 20px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .form-group input, .form-group select {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+    outline: none;
+    width: 100%;
+  }
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255,119,0,0.12);
+  }
+  .form-group select option { background: var(--surface); }
+  .field-error {
+    font-size: 0.75rem;
+    color: var(--red);
+    display: none;
+  }
+  .field-error.show { display: block; }
+
+  /* ====== EXAM SECTION ====== */
+  .exam-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .exam-title {
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-weight: 900;
+    color: var(--accent);
+    text-shadow: 0 0 16px rgba(255,119,0,0.35);
+    letter-spacing: 0.01em;
+  }
+  .progress-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    min-width: 180px;
+  }
+  .progress-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .progress-bar {
+    width: 180px;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 3px;
+    transition: width 0.3s;
+    width: 0%;
+  }
+
+  /* ====== QUESTION CARD ====== */
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    transition: border-color 0.2s;
+  }
+  .question-card.answered { border-color: rgba(255,119,0,0.35); }
+  .question-card.correct { border-color: rgba(16,217,122,0.5); }
+  .question-card.wrong { border-color: rgba(255,77,109,0.5); }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .q-num {
+    background: var(--accent2);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    min-width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .q-text {
+    font-size: 0.97rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .tag-js { background: rgba(255, 119, 0, 0.2); color: var(--accent); border: 1px solid var(--accent); }
+  .tag-python { background: rgba(240, 180, 41, 0.2); color: var(--gold); border: 1px solid var(--gold); }
+
+  /* ====== OPTIONS ====== */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.18s;
+    position: relative;
+  }
+  .option-label:hover {
+    border-color: var(--accent);
+    background: rgba(255,119,0,0.06);
+  }
+  .option-label input[type="radio"] { display: none; }
+  .option-bubble {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    color: var(--muted);
+    transition: all 0.18s;
+    margin-top: 1px;
+  }
+  .option-label:has(input:checked) .option-bubble {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .option-label:has(input:checked) {
+    border-color: var(--accent);
+    background: rgba(255,119,0,0.1);
+  }
+  .option-text {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--text);
+    flex: 1;
+  }
+  pre.code-option {
+    font-family: var(--font-code);
+    font-variant-ligatures: none;
+    font-feature-settings: 'liga' 0, 'calt' 0;
+    font-size: 0.75rem;
+    background: rgba(0,0,0,0.3);
+    border-radius: 6px;
+    padding: 8px 10px;
+    overflow-x: auto;
+    white-space: pre;
+    color: #ffd8a8;
+    line-height: 1.5;
+    margin-top: 4px;
+    border: 1px solid rgba(255,119,0,0.15);
+  }
+
+  /* ====== EXPECTED OUTPUT BLOCK ====== */
+  .expected-output {
+    font-family: var(--font-code);
+    font-size: 0.80rem;
+    background: rgba(0,0,0,0.45);
+    border-left: 3px solid var(--green);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 0 0 16px 42px;
+    color: #b6f5d0;
+    line-height: 1.7;
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  .option-label.correct-answer {
+    border-color: var(--green) !important;
+    background: rgba(16,217,122,0.08) !important;
+  }
+  .option-label.correct-answer .option-bubble {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  .option-label.wrong-answer {
+    border-color: var(--red) !important;
+    background: rgba(255,77,109,0.08) !important;
+  }
+  .option-label.wrong-answer .option-bubble {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+  }
+
+  /* ====== SUBMIT BUTTON ====== */
+  .submit-area {
+    text-align: center;
+    margin-top: 32px;
+  }
+  .submit-btn {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    color: #fff;
+    border: none;
+    padding: 16px 52px;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-family: var(--font-main);
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    box-shadow: 0 4px 24px rgba(255,119,0,0.35);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(255,119,0,0.5);
+  }
+  .submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .warning-msg {
+    color: var(--gold);
+    font-size: 0.85rem;
+    margin-top: 10px;
+    display: none;
+  }
+
+  /* ====== RESULTS PANEL ====== */
+  #results-panel {
+    display: none;
+    background: var(--card);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 32px;
+    margin-bottom: 32px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(255,119,0,0.15);
+  }
+  .score-ring {
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    background: conic-gradient(var(--accent) 0deg, var(--border) 0deg);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    position: relative;
+    transition: background 1s;
+  }
+  .score-ring::before {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    background: var(--card);
+  }
+  .score-inner {
+    position: relative;
+    z-index: 1;
+  }
+  .score-num {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .score-denom {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .grade-badge {
+    display: inline-block;
+    font-size: 1.6rem;
+    font-weight: 900;
+    padding: 10px 32px;
+    border-radius: 50px;
+    margin: 14px 0;
+  }
+  .grade-A { background: rgba(16,217,122,0.15); color: var(--green); border: 2px solid var(--green); }
+  .grade-B { background: rgba(255,119,0,0.15); color: var(--accent); border: 2px solid var(--accent); }
+  .grade-C { background: rgba(240,180,41,0.15); color: var(--gold); border: 2px solid var(--gold); }
+  .grade-D { background: rgba(255,77,109,0.12); color: var(--red); border: 2px solid var(--red); }
+  .grade-F { background: rgba(255,77,109,0.2); color: var(--red); border: 2px solid var(--red); }
+
+  .result-stats {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .stat-item {
+    text-align: center;
+  }
+  .stat-num { font-size: 1.4rem; font-weight: 800; }
+  .stat-label { font-size: 0.75rem; color: var(--muted); }
+  .stat-num.green { color: var(--green); }
+  .stat-num.red { color: var(--red); }
+
+  .sheets-status {
+    margin-top: 20px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .sheets-status.loading { background: rgba(255,119,0,0.1); color: var(--accent); border: 1px solid var(--accent); }
+  .sheets-status.success { background: rgba(16,217,122,0.1); color: var(--green); border: 1px solid var(--green); }
+  .sheets-status.error { background: rgba(255,77,109,0.1); color: var(--red); border: 1px solid var(--red); }
+
+  /* ====== RESPONSIVE ====== */
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: 1; }
+    .question-card { padding: 14px 12px; }
+    .submit-btn { width: 100%; padding: 14px; }
+    pre.code-option { font-size: 0.65rem; }
+    .hero-banner-wrap img { width: 100%; height: auto; }
+    .logo-img { height: 42px; }
+    .header-inner { padding: 10px 14px; gap: 10px; }
+    .header-text h1 { font-size: 0.95rem; }
+    .exam-title { font-size: 1.2rem; }
+    .progress-wrap { min-width: unset; width: 100%; align-items: flex-start; }
+    .progress-bar { width: 100%; }
+    .exam-header { flex-direction: column; align-items: flex-start; }
+    .info-card { padding: 18px 14px; }
+    .container { padding: 16px 12px 60px; }
+    .q-text { font-size: 0.9rem; }
+  }
+  @media (max-width: 380px) {
+    .header-text h1 { font-size: 0.82rem; }
+    .header-text p { font-size: 0.72rem; }
+    .logo-img { height: 36px; }
+  }
+
+  /* ====== TIMER ====== */
+  .timer-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px 20px;
+  }
+  .timer-icon { font-size: 1.2rem; }
+  .timer-display {
+    font-family: var(--font-code);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    min-width: 90px;
+    text-align: center;
+    transition: color 0.3s;
+  }
+  .timer-display.warn  { color: var(--gold); }
+  .timer-display.danger{ color: var(--red); animation: pulse-timer 0.8s infinite; }
+  @keyframes pulse-timer {
+    0%,100%{ opacity:1; } 50%{ opacity:0.4; }
+  }
+  .timer-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    border-top: 1px solid var(--border);
+  }
+  footer span { color: var(--accent); }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  .spinner {
+    display: inline-block;
+    width: 16px; height: 16px;
+    border: 2px solid rgba(255,119,0,0.3);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <img class="logo-img" src="https://res.cloudinary.com/dd5j2lbom/image/upload/v1780012409/my_logo-01_disxaz.png" alt="Logo">
+    <div class="header-text">
+      <h1 id="site-title">Hard JavaScript & Python Final Exam – TOFAS</h1>
+      <p id="site-sub">Eng. Ahmed Shawky | ICT & Programming & AI</p>
+    </div>
+  </div>
+</header>
+
+<!-- HERO BANNER -->
+<div class="hero-banner-wrap">
+  <img src="https://res.cloudinary.com/dd5j2lbom/image/upload/v1782687870/Youtube_thumbnail-03_bf0tik.png" alt="Final JavaScript & Python Exam TOFAS">
+</div>
+
+<div class="container">
+
+  <!-- TIMER BAR -->
+  <div class="timer-bar" id="timer-bar">
+    <span class="timer-icon">⏱️</span>
+    <div class="timer-display" id="timer-display">40:00</div>
+    <span class="timer-label">remaining</span>
+  </div>
+
+  <!-- RESULTS PANEL -->
+  <div id="results-panel">
+    <div class="score-ring" id="score-ring">
+      <div class="score-inner">
+        <div class="score-num" id="score-num">0</div>
+        <div class="score-denom" id="score-denom">/ 30</div>
+      </div>
+    </div>
+    <div class="grade-badge" id="grade-badge">—</div>
+    <div class="result-stats">
+      <div class="stat-item">
+        <div class="stat-num green" id="correct-count">0</div>
+        <div class="stat-label" id="lbl-correct">Correct</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num red" id="wrong-count">0</div>
+        <div class="stat-label" id="lbl-wrong">Wrong</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="pct-count" style="color:var(--gold)">0%</div>
+        <div class="stat-label" id="lbl-pct">Score %</div>
+      </div>
+    </div>
+    <div class="sheets-status" id="sheets-status" style="display:none;"></div>
+  </div>
+
+  <!-- STUDENT INFO -->
+  <div class="info-card">
+    <h2 id="info-title">Student Information</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="f-name" placeholder="Your full name">
+        <span class="field-error" id="err-name">Required / مطلوب</span>
+      </div>
+      <div class="form-group">
+        <label>Age</label>
+        <input type="number" id="f-age" placeholder="Age" min="10" max="99">
+        <span class="field-error" id="err-age">Required / مطلوب</span>
+      </div>
+      <div class="form-group">
+        <label>Governorate</label>
+        <select id="f-gov">
+          <option value="">— Select / اختر —</option>
+          <option>Alexandria / الإسكندرية</option>
+          <option>Cairo / القاهرة</option>
+          <option>Giza / الجيزة</option>
+          <option>Dakahlia / الدقهلية</option>
+          <option>Gharbia / الغربية</option>
+          <option>Sharqia / الشرقية</option>
+          <option>Monufia / المنوفية</option>
+          <option>Qalyubia / القليوبية</option>
+          <option>Kafr el-Sheikh / كفر الشيخ</option>
+          <option>Beheira / البحيرة</option>
+          <option>Ismailia / الإسماعيلية</option>
+          <option>Port Said / بورسعيد</option>
+          <option>Suez / السويس</option>
+          <option>North Sinai / شمال سيناء</option>
+          <option>South Sinai / جنوب سيناء</option>
+          <option>Damietta / دمياط</option>
+          <option>Faiyum / الفيوم</option>
+          <option>Beni Suef / بني سويف</option>
+          <option>Minya / المنيا</option>
+          <option>Asyut / أسيوط</option>
+          <option>Sohag / سوهاج</option>
+          <option>Qena / قنا</option>
+          <option>Luxor / الأقصر</option>
+          <option>Aswan / أسوان</option>
+          <option>Red Sea / البحر الأحمر</option>
+          <option>Matruh / مطروح</option>
+          <option>New Valley / الوادي الجديد</option>
+        </select>
+        <span class="field-error" id="err-gov">Required / مطلوب</span>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="f-phone" placeholder="01xxxxxxxxx">
+        <span class="field-error" id="err-phone">Required / مطلوب</span>
+      </div>
+      <div class="form-group">
+        <label>Parent's Phone Number</label>
+        <input type="tel" id="f-parent" placeholder="01xxxxxxxxx">
+        <span class="field-error" id="err-parent">Required / مطلوب</span>
+      </div>
+      <div class="form-group">
+        <label>Exam Language</label>
+        <select id="f-lang">
+          <option value="">— Select —</option>
+          <option value="English">English / الإنجليزية</option>
+          <option value="Arabic">Arabic / العربية</option>
+        </select>
+        <span class="field-error" id="err-lang">Required / مطلوب</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXAM HEADER -->
+  <div class="exam-header">
+    <div class="exam-title" id="exam-title">📝 JavaScript & Python Exam — 30 Questions</div>
+    <div class="progress-wrap">
+      <span class="progress-label" id="prog-label">Answered: 0 / 30</span>
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div id="questions-container"></div>
+
+  <!-- SUBMIT -->
+  <div class="submit-area">
+    <button class="submit-btn" id="submit-btn" onclick="submitExam()">
+      <span id="submit-text">Submit Exam ✓</span>
+    </button>
+    <div class="warning-msg" id="warning-msg">⚠️ Please answer all questions before submitting.</div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Hard JS & Python Final Exam – TOFAS &nbsp;|&nbsp; <span>Eng. Ahmed Shawky</span> &nbsp;|&nbsp; ICT, Programming & AI</p>
+</footer>
+
+<script>
+/* ===========================
+   EXAM DATA (15 JS + 15 Python)
+=========================== */
+const ANSWER_KEY = {
+  1:'B', 2:'C', 3:'B', 4:'A', 5:'B',
+  6:'C', 7:'A', 8:'B', 9:'D', 10:'C',
+  11:'B', 12:'A', 13:'B', 14:'D', 15:'A',
+  16:'A', 17:'C', 18:'B', 19:'A', 20:'C',
+  21:'B', 22:'A', 23:'B', 24:'C', 25:'B',
+  26:'B', 27:'A', 28:'A', 29:'C', 30:'A'
+};
+
+const QUESTIONS = [
+  // --- SECTION 1: JAVASCRIPT HARD QUESTIONS (1 - 15) ---
+  {
+    id: 1,
+    section: "JavaScript",
+    en: "Select the program that evaluates string concatenation precedence to output: Total cost is 30",
+    ar: "اختر البرنامج الذي يحسب أولوية دمج النصوص ليُخرج: Total cost is 30",
+    output: `Total cost is 30`,
+    options: {
+      A: `console.log("Total cost is " + 10 + 20);`,
+      B: `console.log("Total cost is " + (10 + 20));`,
+      C: `console.log("Total cost is " + "10 + 20");`,
+      D: `console.log("Total cost is " + 10 * 20);`
+    }
+  },
+  {
+    id: 2,
+    section: "JavaScript",
+    en: "Select the result that will be output when this program is executed:\n\nlet a = 100;\nlet b = \"100\";\nconsole.log(a == b);\nconsole.log(a === b);",
+    ar: "اختر الناتج الذي سيتم إخراجه عند تنفيذ هذا البرنامج:",
+    options: {
+      A: `true\ntrue`,
+      B: `false\nfalse`,
+      C: `true\nfalse`,
+      D: `false\ntrue`
+    }
+  },
+  {
+    id: 3,
+    section: "JavaScript",
+    en: "Select the program that outputs the following:",
+    ar: "اختر البرنامج الذي يُخرج ما يلي:",
+    output: `soccer is a ball sport.\nswimming is not a ball sport.`,
+    options: {
+      A: `let sports = [["soccer"], ["baseball"], ["swimming"]];\nconsole.log(sports[0] + " is a ball sport.");\nconsole.log(sports[2] + " is not a ball sport.");`,
+      B: `let sports = ["soccer", "baseball", "swimming"];\nconsole.log(sports[0] + " is a ball sport.");\nconsole.log(sports[2] + " is not a ball sport.");`,
+      C: `let sports = ["soccer", "baseball", "swimming"];\nconsole.log("sports[0]" + " is a ball sport.");\nconsole.log("sports[2]" + " is not a ball sport.");`,
+      D: `let sports = [["soccer", "baseball", "swimming"]];\nconsole.log(sports[0] + " is a ball sport.");\nconsole.log(sports[2] + " is not a ball sport.");`
+    }
+  },
+  {
+    id: 4,
+    section: "JavaScript",
+    en: "Select the program that calculates the exact sum of all elements in the array `[10, 20, 30]` and prints `60` without causing an out-of-bounds error:",
+    ar: "اختر البرنامج الذي يحسب المجموع الدقيق لعناصر المصفوفة `[10, 20, 30]` ويطبع `60` بدون خطأ خارج النطاق:",
+    output: `60`,
+    options: {
+      A: `let nums = [10, 20, 30];\nlet total = 0;\nfor (let i = 0; i < nums.length; i++) {\n  total = total + nums[i];\n}\nconsole.log(total);`,
+      B: `let nums = [10, 20, 30];\nlet total = 0;\nfor (let i = 0; i <= nums.length; i++) {\n  total = total + nums[i];\n}\nconsole.log(total);`,
+      C: `let nums = [10, 20, 30];\nlet total = 0;\nif (let i = 0; i < nums.length; i++) {\n  total = total + nums[i];\n}\nconsole.log(total);`,
+      D: `let nums = [10, 20, 30];\nlet total = 0;\nfor (let i = 1; i <= nums.length; i++) {\n  total = total + nums[i];\n}\nconsole.log(total);`
+    }
+  },
+  {
+    id: 5,
+    section: "JavaScript",
+    en: "Select the correct line of code that generates a random integer from `0` to `9` inclusive:",
+    ar: "اختر سطر الكود الصحيح الذي يولد رقماً عشوائياً صحيحاً من `0` إلى `9` شاملاً:",
+    options: {
+      A: `console.log(Math.random() * 10);`,
+      B: `console.log(Math.floor(Math.random() * 10));`,
+      C: `console.log(Math.round(random() * 10));`,
+      D: `console.log(Math.floor() * Math.random(10));`
+    }
+  },
+  {
+    id: 6,
+    section: "JavaScript",
+    en: "Select the program that outputs the following:",
+    ar: "اختر البرنامج الذي يُخرج ما يلي:",
+    output: `Access Granted`,
+    options: {
+      A: `let age = 20;\nlet hasTicket = false;\nif (age >= 18 && hasTicket == true) {\n  console.log("Access Granted");\n}`,
+      B: `let age = 20;\nlet hasTicket = false;\nif (age < 18 || hasTicket == true) {\n  console.log("Access Granted");\n}`,
+      C: `let age = 20;\nlet hasTicket = false;\nif (age >= 18 || hasTicket == true) {\n  console.log("Access Granted");\n}`,
+      D: `let age = 20;\nlet hasTicket = false;\nif (!(age >= 18)) {\n  console.log("Access Granted");\n}`
+    }
+  },
+  {
+    id: 7,
+    section: "JavaScript",
+    en: "Select the program that defines a function named `doubleVal` which takes parameter `num`, returns `num * 2`, and prints `30` when called with argument `15`:",
+    ar: "اختر البرنامج الذي يُعرف دالة باسم `doubleVal` تأخذ معاملاً `num` وترجع `num * 2` وتطبع `30` عند استدعائها بالقيم 15:",
+    output: `30`,
+    options: {
+      A: `function doubleVal(num) {\n  let result = num * 2;\n  return result;\n}\nconsole.log(doubleVal(15));`,
+      B: `function doubleVal(num) {\n  let result = num * 2;\n  console.log(result);\n}\ndoubleVal = 15;`,
+      C: `(num) function doubleVal {\n  return num * 2;\n}\nconsole.log(doubleVal(15));`,
+      D: `function doubleVal(num) {\n  let result = num * 2;\n  output result;\n}\nconsole.log(doubleVal(15));`
+    }
+  },
+  {
+    id: 8,
+    section: "JavaScript",
+    en: "What will be the exact output of executing the following statement: `console.log(Number(\"JavaScript\"));`?",
+    ar: "ما الناتج الدقيق عند تنفيذ هذا السطر: `console.log(Number(\"JavaScript\"));`؟",
+    options: {
+      A: `JavaScript`,
+      B: `NaN`,
+      C: `0`,
+      D: `TypeError`
+    }
+  },
+  {
+    id: 9,
+    section: "JavaScript",
+    en: "Select the program that correctly iterates through the array and outputs all items EXCEPT 'Hat':",
+    ar: "اختر البرنامج الذي يمر على عناصر القائمة ويطبع جميع العناصر ما عدا 'Hat':",
+    output: `Jacket\nPants\nSocks`,
+    options: {
+      A: `let clothes = ["Hat", "Jacket", "Pants", "Socks"];\nfor (let i = 0; i < clothes.length; i++) {\n  if (clothes[i] == "Hat") {\n    console.log(clothes[i]);\n  }\n}`,
+      B: `let clothes = ["Hat", "Jacket", "Pants", "Socks"];\nfor (let i = 0; i < clothes; i++) {\n  if (!(clothes[i] == "Hat")) {\n    console.log(clothes[i]);\n  }\n}`,
+      C: `let clothes = ["Hat", "Jacket", "Pants", "Socks"];\nfor (let i = 1; i <= clothes.length; i++) {\n  if (clothes[i] != "Hat") {\n    console.log(clothes[i]);\n  }\n}`,
+      D: `let clothes = ["Hat", "Jacket", "Pants", "Socks"];\nfor (let i = 0; i < clothes.length; i++) {\n  if (!(clothes[i] == "Hat")) {\n    console.log(clothes[i]);\n  }\n}`
+    }
+  },
+  {
+    id: 10,
+    section: "JavaScript",
+    en: "Select the program that outputs the following:",
+    ar: "اختر البرنامج الذي يُخرج ما يلي:",
+    output: `30\n300\n3000`,
+    options: {
+      A: `let num = "3";\nfor (let i = 0; i < 3; i++) {\n  num = num + 0;\n  console.log(num);\n}`,
+      B: `let num = 3;\nfor (let i = 0; i < 3; i++) {\n  num = num + "0";\n  console.log(num);\n}`,
+      C: `let num = "3";\nfor (let i = 0; i < 3; i++) {\n  num = num + "0";\n  console.log(num);\n}`,
+      D: `let num = "3";\nif (let i = 0; i < 3; i++) {\n  num = num + "0";\n  console.log(num);\n}`
+    }
+  },
+  {
+    id: 11,
+    section: "JavaScript",
+    en: "Select the program that finds and prints the maximum value `85` from the array `[15, 85, 42]` using a loop:",
+    ar: "اختر البرنامج الذي يبحث عن أعلى قيمة `85` ويطبعها من المصفوفة `[15, 85, 42]` باستخدام تكرار:",
+    output: `85`,
+    options: {
+      A: `let scores = [15, 85, 42];\nlet max = 0;\nfor (let i = 0; i < scores.length; i++) {\n  if (max > scores[i]) { max = scores[i]; }\n}\nconsole.log(max);`,
+      B: `let scores = [15, 85, 42];\nlet max = 0;\nfor (let i = 0; i < scores.length; i++) {\n  if (max < scores[i]) { max = scores[i]; }\n}\nconsole.log(max);`,
+      C: `let scores = [15, 85, 42];\nlet max = 0;\nfor (let i = 0; i < scores; i++) {\n  if (max < scores[i]) { max = scores[i]; }\n}\nconsole.log(max);`,
+      D: `let scores = [[15], [85], [42]];\nlet max = 0;\nfor (let i = 0; i < 3; i++) {\n  if (max < scores[i]) { max = scores[i]; }\n}\nconsole.log(max);`
+    }
+  },
+  {
+    id: 12,
+    section: "JavaScript",
+    en: "What will be the output of executing: `console.log(typeof \"100\");`?",
+    ar: "ما الناتج عند تنفيذ: `console.log(typeof \"100\");`؟",
+    options: {
+      A: `string`,
+      B: `number`,
+      C: `String`,
+      D: `undefined`
+    }
+  },
+  {
+    id: 13,
+    section: "JavaScript",
+    en: "Select the program that outputs the following:",
+    ar: "اختر البرنامج الذي يُخرج ما يلي:",
+    output: `A 1,000 yen discount is applied.\nThe total amount is as follows.\n11000`,
+    options: {
+      A: `let totalPrice = 12000;\nlet purchaseNum = 5;\nlet time = 21;\nif (totalPrice > 15000 || purchaseNum >= 8) {\n  console.log("You get a coupon.");\n}\nif (!(time < 21)) {\n  console.log("A 1,000 yen discount is applied.");\n  totalPrice = totalPrice - 1000;\n}\nconsole.log("The total amount is as follows.");\nconsole.log(totalPrice);`,
+      B: `let totalPrice = 12000;\nlet purchaseNum = 5;\nlet time = 21;\nif (totalPrice > 15000 && purchaseNum >= 8) {\n  console.log("You get a coupon.");\n}\nif (!(time < 21)) {\n  console.log("A 1,000 yen discount is applied.");\n  totalPrice = totalPrice - 1000;\n}\nconsole.log("The total amount is as follows.");\nconsole.log(totalPrice);`,
+      C: `let totalPrice = 12000;\nlet purchaseNum = 5;\nlet time = 21;\nif (totalPrice > 15000 || purchaseNum >= 8) {\n  console.log("You get a coupon.");\n}\nif (time < 21) {\n  console.log("A 1,000 yen discount is applied.");\n  totalPrice = totalPrice - 1000;\n}\nconsole.log("The total amount is as follows.");\nconsole.log(totalPrice);`,
+      D: `let totalPrice = 12000;\nlet purchaseNum = 5;\nlet time = 21;\nif (totalPrice == 12000) {\n  console.log("You get a coupon.");\n}`
+    }
+  },
+  {
+    id: 14,
+    section: "JavaScript",
+    en: "Select the program that calculates and outputs `Math.floor(5.9)` and `Math.round(5.1)` respectively:",
+    ar: "اختر البرنامج الذي يحسب ويخرج `Math.floor(5.9)` و `Math.round(5.1)` بالترتيب:",
+    output: `5\n5`,
+    options: {
+      A: `console.log(Math.round(5.9)); console.log(Math.floor(5.1));`,
+      B: `console.log(Math.floor(5.9)); console.log(Math.round(5.9));`,
+      C: `console.log(Math.max(5.9)); console.log(Math.min(5.1));`,
+      D: `console.log(Math.floor(5.9)); console.log(Math.round(5.1));`
+    }
+  },
+  {
+    id: 15,
+    section: "JavaScript",
+    en: "Select the program that outputs the following using array indices:",
+    ar: "اختر البرنامج الذي يُخرج ما يلي باستخدام فهارس المصوفات:",
+    output: `Order a sundae.`,
+    options: {
+      A: `let foodList = ["salad", "grilled chicken", "sundae"];\nconsole.log("Order a " + foodList[2] + ".");`,
+      B: `let foodList = ["salad", "grilled chicken", "sundae"];\nconsole.log("Order a " + foodList[3] + ".");`,
+      C: `let foodList = ["salad", "grilled chicken", "sundae"];\nconsole.log("Order a " + foodList[1] + ".");`,
+      D: `let foodList = [["salad"], ["grilled chicken"], ["sundae"]];\nconsole.log("Order a " + foodList[2] + ".");`
+    }
+  },
+
+  // --- SECTION 2: PYTHON HARD QUESTIONS (16 - 30) ---
+  {
+    id: 16,
+    section: "Python",
+    en: "Select the result that will be output when this Python program is executed:\n\nprint(\"5\" + \"5\")\nprint(5 + 5)",
+    ar: "اختر الناتج الذي سيتم إخراجه عند تنفيذ كود بايثون التالي:",
+    options: {
+      A: `55\n10`,
+      B: `10\n10`,
+      C: `55\n55`,
+      D: `TypeError`
+    }
+  },
+  {
+    id: 17,
+    section: "Python",
+    en: "What is the exact output of running the following Python loop?\n\nfor i in range(1, 6, 2):\n    print(i)",
+    ar: "ما الناتج الدقيق لتنفيذ حلقة التكرار التالية بـ Python؟",
+    options: {
+      A: `1\n2\n3\n4\n5\n6`,
+      B: `1\n2\n3\n4\n5`,
+      C: `1\n3\n5`,
+      D: `2\n4\n6`
+    }
+  },
+  {
+    id: 18,
+    section: "Python",
+    en: "Select the program that correctly gets the last character of a string `text = \"Python\"` and slices the first 4 characters:",
+    ar: "اختر البرنامج الذي يحصل بشكل صحيح على الحرف الأخير من النص `text = \"Python\"` ويقطع أول 4 حروف:",
+    output: `n\nPyth`,
+    options: {
+      A: `text = "Python"\nprint(text[6])\nprint(text[0:3])`,
+      B: `text = "Python"\nprint(text[-1])\nprint(text[0:4])`,
+      C: `text = "Python"\nprint(text.last())\nprint(text[1:4])`,
+      D: `text = "Python"\nprint(text[-1])\nprint(text[0:5])`
+    }
+  },
+  {
+    id: 19,
+    section: "Python",
+    en: "Select the program that starts with `heroes = [\"Batman\", \"Superman\"]`, appends `\"Flash\"`, removes `\"Superman\"`, and prints the final list length (`2`):",
+    ar: "اختر البرنامج الذي يبدأ بالقائمة `heroes = [\"Batman\", \"Superman\"]` ثم يضيف `\"Flash\"` ويحذف `\"Superman\"` ويطبع عدد العناصر النهائي (`2`):",
+    output: `2`,
+    options: {
+      A: `heroes = ["Batman", "Superman"]\nheroes.append("Flash")\nheroes.remove("Superman")\nprint(len(heroes))`,
+      B: `heroes = ["Batman", "Superman"]\nheroes.add("Flash")\nheroes.delete("Superman")\nprint(len(heroes))`,
+      C: `heroes = ["Batman", "Superman"]\nheroes.push("Flash")\nheroes.remove("Superman")\nprint(heroes.length)`,
+      D: `heroes = ["Batman", "Superman"]\nheroes.append("Flash")\nheroes.pop("Superman")\nprint(len(heroes))`
+    }
+  },
+  {
+    id: 20,
+    section: "Python",
+    en: "Select the line that converts user text input to an integer in Python:",
+    ar: "اختر السطر الذي يحول المدخلات النصية لعدد صحيح في بايثون:",
+    output: `age = int(input("Enter age: "))`,
+    options: {
+      A: `age = input("Enter age: ")`,
+      B: `age = str(input("Enter age: "))`,
+      C: `age = int(input("Enter age: "))`,
+      D: `age = convert(input("Enter age: "))`
+    }
+  },
+  {
+    id: 21,
+    section: "Python",
+    en: "What is the exact output of running: `print(10 % 3)` and `print(2 ** 3)` in Python?",
+    ar: "ما الناتج الدقيق لتنفيذ: `print(10 % 3)` و `print(2 ** 3)` في بايثون؟",
+    options: {
+      A: `3.33\n6`,
+      B: `1\n8`,
+      C: `1\n6`,
+      D: `3\n8`
+    }
+  },
+  {
+    id: 22,
+    section: "Python",
+    en: "What is the output of executing the following string transformations in Python?\n\nmsg = \"  hello world  \"\nprint(msg.strip().upper().replace(\"WORLD\", \"PYTHON\"))",
+    ar: "ما الناتج عند تنفيذ تحويلات النصوص التالية في بايثون؟",
+    options: {
+      A: `HELLO PYTHON`,
+      B: `  HELLO PYTHON  `,
+      C: `HELLO WORLD`,
+      D: `hello python`
+    }
+  },
+  {
+    id: 23,
+    section: "Python",
+    en: "Select the program that uses f-strings correctly to embed variables and output: `My name is Ahmed and I scored 95 points!`",
+    ar: "اختر البرنامج الذي يستخدم f-string بشكل صحيح لدمج المتغيرات وإخراج: `My name is Ahmed and I scored 95 points!`",
+    output: `My name is Ahmed and I scored 95 points!`,
+    options: {
+      A: `name = "Ahmed"; score = 95\nprint("My name is {name} and I scored {score} points!")`,
+      B: `name = "Ahmed"; score = 95\nprint(f"My name is {name} and I scored {score} points!")`,
+      C: `name = "Ahmed"; score = 95\nprint(f"My name is name and I scored score points!")`,
+      D: `name = "Ahmed"; score = 95\nprint("My name is " + name + " and I scored " + score + " points!")`
+    }
+  },
+  {
+    id: 24,
+    section: "Python",
+    en: "What will be the output of executing this Python function and function call?\n\ndef calc_area(w, h):\n    return w * h\n\nprint(calc_area(4, 5))",
+    ar: "ما ناتج تنفيذ دالة بايثون التالية واستدعائها؟",
+    options: {
+      A: `9`,
+      B: `None`,
+      C: `20`,
+      D: `45`
+    }
+  },
+  {
+    id: 25,
+    section: "Python",
+    en: "Which of the following lines will trigger a `TypeError` in Python?",
+    ar: "أي من السطور التالية سيتسبب في حدوث `TypeError` في بايثون؟",
+    options: {
+      A: `if score > 100\n    print("Winner")`,
+      B: `age = "12"\nif age > 10:\n    print("OK")`,
+      C: `print(myscore)`,
+      D: `for i in range(5)`
+    }
+  },
+  {
+    id: 26,
+    section: "Python",
+    en: "What will be the output of the following `while` loop?\n\ncount = 1\nwhile count <= 5:\n    if count == 3:\n        break\n    print(count)\n    count = count + 1",
+    ar: "ما الناتج الذي سيخرج من حلقة `while` التالية؟",
+    options: {
+      A: `1\n2\n3`,
+      B: `1\n2`,
+      C: `1\n2\n4\n5`,
+      D: `3`
+    }
+  },
+  {
+    id: 27,
+    section: "Python",
+    en: "Select the code that calculates the average of `scores = [80, 90, 70]` using `sum()` and `len()` functions:",
+    ar: "اختر الكود الذي يحسب المتوسط لـ `scores = [80, 90, 70]` باستخدام دالتي `sum()` و `len()`:",
+    output: `80.0`,
+    options: {
+      A: `scores = [80, 90, 70]\navg = sum(scores) / len(scores)\nprint(avg)`,
+      B: `scores = [80, 90, 70]\navg = sum(scores) / scores.length\nprint(avg)`,
+      C: `scores = [80, 90, 70]\navg = count(scores) / len(scores)\nprint(avg)`,
+      D: `scores = [80, 90, 70]\navg = max(scores) / len(scores)\nprint(avg)`
+    }
+  },
+  {
+    id: 28,
+    section: "Python",
+    en: "Select the program that outputs `Can Enter` when `has_key = False` and `is_admin = True`:",
+    ar: "اختر البرنامج الذي يُخرج `Can Enter` عندما تكون `has_key = False` و `is_admin = True`:",
+    output: `Can Enter`,
+    options: {
+      A: `has_key = False\nis_admin = True\nif has_key or is_admin:\n    print("Can Enter")`,
+      B: `has_key = False\nis_admin = True\nif has_key and is_admin:\n    print("Can Enter")`,
+      C: `has_key = False\nis_admin = True\nif not is_admin:\n    print("Can Enter")`,
+      D: `has_key = False\nis_admin = True\nif has_key == True:\n    print("Can Enter")`
+    }
+  },
+  {
+    id: 29,
+    section: "Python",
+    en: "Which of the following variable names follows the CORRECT Python naming rules?",
+    ar: "أي من أسماء المتغيرات التالية يتبع قواعد التسمية الصحيحة في بايثون؟",
+    output: `player_1 = "Ahmed"`,
+    options: {
+      A: `1_player = "Ahmed"`,
+      B: `player name = "Ahmed"`,
+      C: `player_1 = "Ahmed"`,
+      D: `player-1 = "Ahmed"`
+    }
+  },
+  {
+    id: 30,
+    section: "Python",
+    en: "Select the program that checks each number in `nums = [1, 2, 3, 4, 5]` and outputs if it is even or odd:",
+    ar: "اختر البرنامج الذي يفحص كل رقم في القائمة ويحدد ما إذا كان زوجياً أم فردياً:",
+    output: `1 is odd\n2 is even\n3 is odd\n4 is even\n5 is odd`,
+    options: {
+      A: `nums = [1, 2, 3, 4, 5]\nfor i in nums:\n    if i % 2 == 0:\n        print(f"{i} is even")\n    else:\n        print(f"{i} is odd")`,
+      B: `nums = [1, 2, 3, 4, 5]\nfor i in range(nums):\n    if i % 2 == 0:\n        print(f"{i} is even")\n    else:\n        print(f"{i} is odd")`,
+      C: `nums = [1, 2, 3, 4, 5]\nif i in nums:\n    if i / 2 == 0:\n        print(f"{i} is even")`,
+      D: `nums = [1, 2, 3, 4, 5]\nfor i in nums:\n    if i % 2 = 0:\n        print(f"{i} is even")`
+    }
+  }
+];
+
+/* ===========================
+   GOOGLE SHEETS CONFIG
+=========================== */
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzDHITSR5SDlZdyRNDy_7YEex2-T3i3p4qi91HGzl4_-prPHR5v_vMCCTUN4GBLDRR1/exec';
+
+/* ===========================
+   STATE
+=========================== */
+let currentLang = 'en';
+let submitted = false;
+let answeredCount = 0;
+
+/* ===========================
+   LANGUAGE DICTIONARY
+=========================== */
+const T = {
+  en: {
+    siteTitle: 'Hard JS & Python Exam – TOFAS',
+    siteSub: 'Eng. Ahmed Shawky | ICT, Programming & AI',
+    infoTitle: '📋 Student Information',
+    examTitle: '📝 JavaScript & Python Exam — 30 Questions',
+    progLabel: n => `Answered: ${n} / 30`,
+    submitText: 'Submit Exam ✓',
+    warning: '⚠️ Please answer all 30 questions and fill in all student information before submitting.',
+    resultTitle: '🎉 Your Results',
+    lblCorrect: 'Correct',
+    lblWrong: 'Wrong',
+    lblPct: 'Score %',
+    sheetsLoading: 'Saving your results...',
+    sheetsOk: '✅ Results saved successfully to Google Sheets!',
+    sheetsErr: '⚠️ Could not save to Google Sheets. Please contact your teacher.',
+    gradeLabel: s => s >= 90 ? 'Excellent – A' : s >= 80 ? 'Very Good – B' : s >= 65 ? 'Good – C' : s >= 50 ? 'Pass – D' : 'Fail – F'
+  },
+  ar: {
+    siteTitle: 'الامتحان النهائي الصعب لجافاسكريبت وبايثون – توفاس',
+    siteSub: 'م. أحمد شوقي | ICT والبرمجة والذكاء الاصطناعي',
+    infoTitle: '📋 بيانات الطالب',
+    examTitle: '📝 امتحان JavaScript & Python — 30 سؤال',
+    progLabel: n => `تمت الإجابة: ${n} / 30`,
+    submitText: 'تسليم الامتحان ✓',
+    warning: '⚠️ يرجى الإجابة على جميع الأسئلة الـ 30 وملء بيانات الطالب قبل التسليم.',
+    lblCorrect: 'صحيح',
+    lblWrong: 'خطأ',
+    lblPct: 'النسبة %',
+    sheetsLoading: 'جارٍ حفظ نتيجتك...',
+    sheetsOk: '✅ تم حفظ النتيجة بنجاح في Google Sheets!',
+    sheetsErr: '⚠️ تعذّر الحفظ في Google Sheets. تواصل مع مدرسك.',
+    gradeLabel: s => s >= 90 ? 'ممتاز – A' : s >= 80 ? 'جيد جداً – B' : s >= 65 ? 'جيد – C' : s >= 50 ? 'مقبول – D' : 'راسب – F'
+  }
+};
+
+/* ===========================
+   BUILD QUESTIONS
+=========================== */
+function buildQuestions() {
+  const container = document.getElementById('questions-container');
+  QUESTIONS.forEach(q => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = `card-${q.id}`;
+
+    const optionsHTML = ['A','B','C','D'].map(letter => {
+      const code = q.options[letter];
+      return `
+        <label class="option-label" id="opt-${q.id}-${letter}">
+          <input type="radio" name="q${q.id}" value="${letter}" onchange="onAnswer(${q.id})">
+          <div class="option-bubble">${letter}</div>
+          <div class="option-text"><pre class="code-option">${escHtml(code)}</pre></div>
+        </label>`;
+    }).join('');
+
+    const outputBlock = q.output
+      ? `<pre class="expected-output">${escHtml(q.output)}</pre>`
+      : '';
+    
+    const tagClass = q.section === "JavaScript" ? "tag-js" : "tag-python";
+
+    card.innerHTML = `
+      <div><span class="section-tag ${tagClass}">${q.section}</span></div>
+      <div class="q-header">
+        <div class="q-num">${q.id}</div>
+        <div class="q-text" data-qid="${q.id}">${q.en}</div>
+      </div>
+      ${outputBlock}
+      <div class="options-list">${optionsHTML}</div>`;
+    container.appendChild(card);
+  });
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+/* ===========================
+   PROGRESS
+=========================== */
+function onAnswer(qid) {
+  const card = document.getElementById(`card-${qid}`);
+  if (!card.classList.contains('answered')) {
+    card.classList.add('answered');
+    answeredCount++;
+    updateProgress();
+  }
+}
+
+function updateProgress() {
+  const pct = (answeredCount / 30) * 100;
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = T[currentLang].progLabel(answeredCount);
+}
+
+/* ===========================
+   VALIDATE FORM
+=========================== */
+function validateForm() {
+  let ok = true;
+  const fields = [
+    ['f-name','err-name', v => v.trim().length > 1],
+    ['f-age','err-age', v => v && parseInt(v) >= 10 && parseInt(v) <= 99],
+    ['f-gov','err-gov', v => v.trim() !== ''],
+    ['f-phone','err-phone', v => v.trim().length >= 8],
+    ['f-parent','err-parent', v => v.trim().length >= 8],
+    ['f-lang','err-lang', v => v.trim() !== ''],
+  ];
+  fields.forEach(([fid, eid, validate]) => {
+    const val = document.getElementById(fid).value;
+    const valid = validate(val);
+    document.getElementById(eid).classList.toggle('show', !valid);
+    if (!valid) ok = false;
+  });
+  return ok;
+}
+
+/* ===========================
+   TIMER
+=========================== */
+const EXAM_MINUTES = 40;
+let timerSeconds = EXAM_MINUTES * 60;
+let timerInterval = null;
+let tenMinAlertShown = false;
+
+function show10MinAlert() {
+  const overlay = document.createElement('div');
+  overlay.id = 'alert-overlay';
+  overlay.style.cssText = `
+    position:fixed; inset:0; z-index:9999;
+    background:rgba(0,0,0,0.72);
+    display:flex; align-items:center; justify-content:center;
+  `;
+  overlay.innerHTML = `
+    <div style="
+      background:#111827; border:2px solid #ff7700;
+      border-radius:18px; padding:36px 32px; max-width:380px;
+      width:90%; text-align:center; box-shadow:0 0 40px rgba(255,119,0,0.35);
+    ">
+      <div style="font-size:3rem; margin-bottom:12px;">⏰</div>
+      <h2 style="color:#ff7700; font-size:1.4rem; font-weight:900; margin-bottom:10px;">
+        10 Minutes Remaining!
+      </h2>
+      <p style="color:#b0c4de; font-size:0.95rem; line-height:1.6; margin-bottom:24px;">
+        Only <strong style="color:#ff7700;">10 minutes</strong> left.<br>
+        Please review your answers and submit before time runs out.
+      </p>
+      <button onclick="document.getElementById('alert-overlay').remove()" style="
+        background:#ff7700; color:#0a0e1a; border:none;
+        padding:12px 36px; border-radius:30px; font-size:1rem;
+        font-weight:900; cursor:pointer; font-family:inherit;
+      ">
+        Got it — Keep Going!
+      </button>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  setTimeout(() => { if (overlay) overlay.remove(); }, 15000);
+}
+
+function startTimer() {
+  const display = document.getElementById('timer-display');
+  timerInterval = setInterval(() => {
+    timerSeconds--;
+    const m = Math.floor(timerSeconds / 60);
+    const s = timerSeconds % 60;
+    display.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+    display.classList.toggle('warn',   timerSeconds <= 600 && timerSeconds > 180);
+    display.classList.toggle('danger', timerSeconds <= 180);
+    if (timerSeconds === 600 && !tenMinAlertShown) {
+      tenMinAlertShown = true;
+      show10MinAlert();
+    }
+    if (timerSeconds <= 0) {
+      clearInterval(timerInterval);
+      autoSubmit();
+    }
+  }, 1000);
+}
+
+function autoSubmit() {
+  if (submitted) return;
+  const warn = document.getElementById('warning-msg');
+  warn.textContent = '⏰ Time is up! Your exam has been submitted automatically.';
+  warn.style.display = 'block';
+  warn.style.color = 'var(--red)';
+  submitExam(true);
+}
+
+/* ===========================
+   SUBMIT
+=========================== */
+function submitExam(isAutoSubmit = false) {
+  if (submitted) return;
+
+  const formOk = validateForm();
+
+  if (!isAutoSubmit) {
+    const allAnswered = answeredCount === 30;
+    if (!formOk || !allAnswered) {
+      const warn = document.getElementById('warning-msg');
+      warn.textContent = T[currentLang].warning;
+      warn.style.display = 'block';
+      if (!allAnswered) {
+        for (let i = 1; i <= 30; i++) {
+          const val = document.querySelector(`input[name="q${i}"]:checked`);
+          if (!val) {
+            document.getElementById(`card-${i}`).scrollIntoView({behavior:'smooth', block:'center'});
+            break;
+          }
+        }
+      }
+      if (!formOk) {
+        document.getElementById('f-name').scrollIntoView({behavior:'smooth', block:'center'});
+      }
+      return;
+    }
+  } else {
+    if (!formOk) {
+      document.querySelector('.info-card').scrollIntoView({behavior:'smooth', block:'start'});
+      setTimeout(() => _doSubmit(), 2000);
+      return;
+    }
+  }
+
+  document.getElementById('warning-msg').style.display = 'none';
+  _doSubmit();
+}
+
+function _doSubmit() {
+  if (submitted) return;
+  clearInterval(timerInterval);
+
+  const studentAnswers = {};
+  let score = 0;
+  QUESTIONS.forEach(q => {
+    const sel = document.querySelector(`input[name="q${q.id}"]:checked`);
+    studentAnswers[q.id] = sel ? sel.value : '';
+    if (studentAnswers[q.id] === ANSWER_KEY[q.id]) score++;
+  });
+
+  QUESTIONS.forEach(q => {
+    const correct = ANSWER_KEY[q.id];
+    const student = studentAnswers[q.id];
+    const card = document.getElementById(`card-${q.id}`);
+
+    ['A','B','C','D'].forEach(letter => {
+      const lbl = document.getElementById(`opt-${q.id}-${letter}`);
+      if (letter === correct) lbl.classList.add('correct-answer');
+      else if (letter === student && student !== correct) lbl.classList.add('wrong-answer');
+      const inp = lbl.querySelector('input');
+      if (inp) inp.disabled = true;
+    });
+
+    card.classList.remove('answered');
+    if (student === correct) card.classList.add('correct');
+    else card.classList.add('wrong');
+  });
+
+  const pct = Math.round((score / 30) * 100);
+  const wrong = 30 - score;
+  const t = T[currentLang];
+  const gradeStr = t.gradeLabel(pct);
+  const gradeClass = pct >= 90 ? 'grade-A' : pct >= 80 ? 'grade-B' : pct >= 65 ? 'grade-C' : pct >= 50 ? 'grade-D' : 'grade-F';
+
+  document.getElementById('score-num').textContent = score;
+  document.getElementById('correct-count').textContent = score;
+  document.getElementById('wrong-count').textContent = wrong;
+  document.getElementById('pct-count').textContent = pct + '%';
+  const badge = document.getElementById('grade-badge');
+  badge.textContent = gradeStr;
+  badge.className = 'grade-badge ' + gradeClass;
+
+  const deg = Math.round((score / 30) * 360);
+  document.getElementById('score-ring').style.background =
+    `conic-gradient(var(--accent) ${deg}deg, var(--border) ${deg}deg)`;
+
+  const panel = document.getElementById('results-panel');
+  panel.style.display = 'block';
+  panel.scrollIntoView({behavior:'smooth', block:'start'});
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  submitted = true;
+
+  sendToSheets(score, pct, gradeStr, studentAnswers);
+}
+
+/* ===========================
+   GOOGLE SHEETS SUBMISSION
+=========================== */
+async function sendToSheets(score, pct, grade, studentAnswers) {
+  const status = document.getElementById('sheets-status');
+  status.style.display = 'block';
+  status.className = 'sheets-status loading';
+  status.innerHTML = `<span class="spinner"></span> ${T[currentLang].sheetsLoading}`;
+
+  const answerStr = QUESTIONS.map(q =>
+    `Q${q.id}:${studentAnswers[q.id] || '?'}(${ANSWER_KEY[q.id]})`
+  ).join(', ');
+
+  const payload = {
+    timestamp: new Date().toLocaleString('en-EG', {timeZone:'Africa/Cairo'}),
+    name: document.getElementById('f-name').value.trim(),
+    age: document.getElementById('f-age').value,
+    governorate: document.getElementById('f-gov').value,
+    phone: document.getElementById('f-phone').value.trim(),
+    parentPhone: document.getElementById('f-parent').value.trim(),
+    language: document.getElementById('f-lang').value,
+    score: score,
+    total: 30,
+    percentage: pct + '%',
+    grade: grade,
+    answers: answerStr
+  };
+
+  try {
+    const res = await fetch(SHEETS_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    status.className = 'sheets-status success';
+    status.innerHTML = T[currentLang].sheetsOk;
+  } catch (err) {
+    status.className = 'sheets-status error';
+    status.innerHTML = T[currentLang].sheetsErr;
+    console.error('Sheets error:', err);
+  }
+}
+
+/* ===========================
+   INIT
+=========================== */
+buildQuestions();
+startTimer();
+</script>
+
+</body>
+</html>
